@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Slightly Better Find: Gecko",
+  "version": "1.0.8",
+  "description": "Find up to six words or phrases with colored highlights and clickable scrollbar markers.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "scripts": [
+      "src/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*", "https://*/*"
+      ],
+      "js": [
+        "src/icons.js",
+        "src/colors.js",
+        "src/search.js",
+        "src/bar.js",
+        "src/match-cue.js",
+        "src/scroll-markers.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{09b99bec-8e7c-4974-a642-c46f772fe14d}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
